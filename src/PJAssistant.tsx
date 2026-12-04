@@ -462,7 +462,7 @@ export default function PJAssistant() {
   return <main className="pj-live-shell">
     <header className="pj-topbar">
       <a className="pj-brand" href="https://pjwebdev.online" aria-label="PJ Web Development home"><img src="https://chat.pjwebdev.online/pj-ai-icon-192.jpg" alt="" /><span>PJ <span style={{ color: '#ffb978' }}>ASSISTANT</span></span></a>
-      <div className="pj-top-actions"><button className="pj-quiet-button" onClick={() => setBookingOpen(true)}><BriefcaseBusiness size={14} /> Send Your Project</button><a className="pj-quiet-button" href="https://pjwebdev.online" aria-label="Visit PJ Web Development"><ArrowLeft size={14} /> Website</a></div>
+      <div className="pj-top-actions"><button className="pj-quiet-button" onClick={() => setBookingOpen(true)}><BriefcaseBusiness size={14} /> Send Your Project</button><button className="pj-quiet-button" type="button" onClick={() => { if (window.parent !== window) { window.parent.postMessage({ type: "pj-assistant-close" }, "https://pjwebdev.online"); return; } if (document.referrer.startsWith("https://pjwebdev.online")) { window.history.back(); return; } window.location.assign("https://pjwebdev.online/"); }} aria-label="Close PJ Assistant" title="Close PJ Assistant"><X size={16} /></button></div>
     </header>
     <section className={mode !== 'idle' ? 'pj-center pj-live-view' : 'pj-center pj-chat-view'}>
       {mode !== 'idle' ? <>
